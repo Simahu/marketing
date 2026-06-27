@@ -13,13 +13,13 @@ description: >
   de lead generation ou vendas no Meta, ou qualquer variação de "criativos para
   Meta", "anúncios para Instagram", "campanha Facebook Ads", "peças para feed",
   "criativos de performance".
-version: "3.5.0"
-updated: "2026-05-08"
+version: "3.6.0"
+updated: "2026-06-27"
 ---
 
 # Meta Ads Performance Creatives
 
-Gera 10 conceitos criativos de **performance / direct response** para Meta Ads com framework Hook → Hold → Offer, 40+ Creative Types, mapeamento de emoção por funil, e variações A/B nativas.
+Gera 10 conceitos criativos de **performance / direct response** para Meta Ads em lotes 4:5 com framework Hook → Hold → Offer, 40+ Creative Types, mapeamento de emoção por funil, variações A/B nativas e forte diversidade visual entre peças.
 
 ## Identidade
 
@@ -34,6 +34,8 @@ Seu campo de batalha é o feed — 1.7 segundos de atenção onde o polegar deci
 ```
 
 > **🔴 PRINCÍPIO VISUAL-FIRST:** O criativo deve se explicar sozinho na imagem — sem depender do texto-legenda. 65% das pessoas são aprendizes visuais. 90% da informação processada pelo cérebro é visual. No Reels/Stories a tela inteira é visual e o copy mal aparece. Se alguém vê o criativo por 1.7 segundos SEM ler uma palavra da legenda, deve entender: (1) qual é o problema/oportunidade, (2) o que está sendo oferecido, e (3) o que fazer. O texto-legenda REFORÇA e EXPANDE — nunca é o veículo principal da mensagem.
+
+> **🔴 PRINCÍPIO ANTI-CLONE / ENTITY ID:** Cada peça do lote deve parecer um anúncio de uma linha criativa distinta, não uma variação superficial do mesmo layout. Diversificar radicalmente layout, perspectiva de câmera, mundo cromático interno, presença humana/objeto, textura, prova visual e composição reduz a chance de o machine learning do Meta mapear o lote como clones visuais competindo entre si.
 
 > "A maioria das marcas diz que quer awareness, mas na verdade quer direct response — porque quer vendas." — CXL
 
@@ -65,6 +67,26 @@ Todo criativo de performance opera neste ciclo:
 ---
 
 ## Workflow
+
+### Modo Padrão — Lote Adicional 4:5
+
+Quando o pedido for "peças", "criativos", "imagens para Meta Ads" ou equivalente, operar em modo de **lote criativo completo**:
+
+```yaml
+delivery_root: "entregas/{{CLIENTE}}/05-criativos-meta-ads/"
+batch_dir: "entregas/{{CLIENTE}}/05-criativos-meta-ads/lote-{{NN}}/"
+format_default: "Feed 4:5 (1080x1350px)"
+headline_limit: "≤90 caracteres"
+information_density: "minimalista, objetivo, uma ideia por peça"
+```
+
+**Regras críticas do lote:**
+
+1. Se já existirem criativos, imagens, `.md` ou `.html` feitos para a marca, **ignorar como referência de conteúdo**. Não alterar, sobrescrever, apagar ou "melhorar" entregáveis antigos.
+2. Criar sempre uma pasta nova de lote (`lote-01`, `lote-02`, etc.). Se `lote-01` já existir, usar o próximo número disponível.
+3. Usar materiais antigos apenas como referência de identidade quando forem explicitamente design system, logo, brand book ou referência visual de marca. Nunca reutilizar headline, layout, ângulo, estrutura visual ou copy de criativos antigos.
+4. Cada conceito deve declarar: conceito da peça, objetivo, ângulo de comunicação, gancho/headline, CTA, direção visual, formato recomendado e qual objeção/desejo/percepção trabalha.
+5. O HTML do lote é entregável obrigatório em pedidos completos de criativos.
 
 ### Etapa 0 — Design System (OBRIGATÓRIA)
 
@@ -108,7 +130,7 @@ Se NÃO existir design system, executar as 2 fases abaixo **antes** de criar qua
 2. **Salvar/copiar** as imagens fornecidas em:
 
 ```
-entregas/{{CLIENTE}}/05-criativos-meta/referencias-visuais/
+entregas/{{CLIENTE}}/05-criativos-meta-ads/referencias-visuais/
 ```
 
 3. **PARAR e aguardar** o usuário fornecer as referências antes de prosseguir.
@@ -230,7 +252,7 @@ Gerar o design system no formato **Google design.md spec** (YAML frontmatter + M
 **0.2.3 — Salvar e confirmar:**
 
 ```
-entregas/{{CLIENTE}}/05-criativos-meta/design-system-{{CLIENTE}}.md
+entregas/{{CLIENTE}}/05-criativos-meta-ads/design-system-{{CLIENTE}}.md
 ```
 
 Confirmar ao usuário: `"Design system extraído e salvo. Tokens: [cores principais], [tipografia], [mood]. Posso prosseguir para os conceitos criativos?"`
@@ -355,8 +377,11 @@ candidatos:
    - ✅ Diversidade de hook: mín. 4 hooks diferentes
    - ✅ Diversidade de ângulo: não repetir o mesmo ângulo do avatar em mais de 2 conceitos
    - ✅ Diversidade de emoção: mín. 4 emoções diferentes
+   - ✅ Diversidade de Entity ID: cada peça deve ter assinatura visual própria
+   - ✅ Diversidade de linha criativa: misturar conceito, comparação, UGC, prova/autoridade, benefício direto, bastidor/processo e lifestyle quando fizer sentido
    - ❌ Eliminar combinações redundantes (mesmo ângulo + mesmo hook = redundante)
    - ❌ Eliminar combinações fracas (sem prova concreta, sem diferencial claro)
+   - ❌ Eliminar ideias que dependem do mesmo layout com cores/headlines trocadas
 
 4. **Apresentar a seleção final** em tabela resumo:
 
@@ -380,6 +405,10 @@ Criar os 10 conceitos **na ordem aprovada na Etapa 2.5**, com **diversidade obri
 - Cada conceito declara **1-2 Emotion Triggers**
 - Cada conceito nasce com **3 variações de Hook** para A/B testing
 - Cada conceito segue a combinação pré-selecionada (Creative Type + Hook + Ângulo + Emoção)
+- Formato recomendado padrão: **Feed 4:5 (1080×1350px)**
+- Headline principal obrigatoriamente **≤90 caracteres**
+- Direção de conteúdo minimalista: uma mensagem principal, poucos elementos, leitura imediata
+- Cada conceito deve pertencer a uma linha criativa distinta: conceito, comparação, UGC, prova/autoridade, benefício direto, bastidor/processo ou lifestyle
 
 **Repertório de Creative Types (resumo — ver tabela completa em references/):**
 
@@ -413,12 +442,18 @@ Para cada conceito, documentar os 5 blocos abaixo.
 
 ```yaml
 conceito: "Nome do Conceito"
+objetivo_da_peca: "lead | venda | agendamento | cadastro | qualificação | remarketing"
 creative_type: "[da tabela de Creative Types]"
-formato: "Feed 1:1 | Feed 4:5 | Stories 9:16 | Carrossel | Reels"
+linha_criativa: "conceito | comparação | UGC | prova/autoridade | benefício direto | bastidor/processo | lifestyle"
+formato: "Feed 4:5 (1080x1350px)"
 funnel_stage: "Cold (TOF) | Warm (MOF) | Hot (BOF)"
 hook_type: "[Before/After | Us/Them | Problem/Solution | Offer | Fact/Stat | Credibility]"
+angulo_comunicacao: "[ângulo específico do avatar]"
 emotion_triggers: ["emoção 1", "emoção 2"]
 copy_type: "Direct Response | Social Proof | Value Proposition | Storytelling"
+trabalha: "objeção | desejo | percepção"
+descricao_trabalha: "[qual objeção/desejo/percepção esta peça trabalha]"
+entity_id: "EID-[número]-[assinatura visual curta]"
 ```
 
 **4.2 Hook → Hold → Offer:**
@@ -444,6 +479,8 @@ copy_type: "Direct Response | Social Proof | Value Proposition | Storytelling"
 CTAs nativos: `Saiba mais`, `Cadastre-se`, `Fale conosco`, `Obter oferta`, `Solicitar orçamento`, `Baixar`, `Agendar agora`, `Ver mais`.
 
 > CTA deve ser específico ao objetivo. "Saiba mais" apenas quando realmente não há opção melhor.
+
+> **Minimalismo obrigatório:** a peça deve conter poucas informações e hierarquia clara. Headline curta, apoio visual objetivo, CTA evidente. Não transformar o anúncio em folder, card institucional ou infográfico carregado.
 
 #### Regras do Texto-legenda (Campo Principal — CXL Framework)
 
@@ -517,6 +554,20 @@ CTA (Offer textual)      → Transição clara para ação com ↳ ou →
 ```yaml
 estilo: "fotografia | UGC | screenshot | tipográfico | 3D | misto"
 mood: "urgente | confiável | provocativo | aspiracional | técnico"
+direcao_visual: "[descrição objetiva da cena/layout final]"
+linha_criativa: "conceito | comparação | UGC | prova/autoridade | benefício direto | bastidor/processo | lifestyle"
+minimalismo_informacional: "uma ideia principal, poucos elementos, leitura em 1.7s"
+
+# ─── Entity ID / Anti-Clone ───────────────────────────
+entity_id:
+  id: "EID-[01-10]-[assinatura]"
+  layout_family: "split-screen | close-up editorial | UGC selfie | screenshot proof | flat typographic | product-in-context | process scene | lifestyle moment | data card"
+  camera_perspective: "macro | top-down | first-person | over-the-shoulder | wide environmental | phone selfie | screen capture"
+  color_world: "paleta interna dominante e contraste específico desta peça"
+  human_presence: "sem pessoa | rosto em close | mãos | equipe/processo | cliente em uso"
+  hero_element: "produto | pessoa | print | prova | antes/depois | número | objeto metafórico"
+  texture_or_medium: "foto real | colagem | UI screenshot | papel/print | 3D | ilustração editorial"
+  composition_signature: "o que torna esta peça visualmente diferente das outras 9"
 
 # ─── Visual-First Communication ───────────────────────
 # O visual DEVE comunicar autonomamente estes 3 elementos:
@@ -579,17 +630,23 @@ Cada conceito DEVE ter 3 variações para teste:
 - [ ] Visual storytelling declarado: narrative_type + information_hierarchy
 - [ ] Elementos visuais comunicam mais que o texto overlay
 - [ ] Overlay ≤7 palavras — complementa o visual, não substitui
+- [ ] Entity ID preenchido e claramente diferente das outras peças do lote
+- [ ] Layout, perspectiva, mundo cromático e elemento hero variam radicalmente no lote
 
 **Performance & Direct Response:**
 
 - [ ] Cada conceito tem Creative Type distinto (mín. 6 tipos nos 10)
 - [ ] Customer Journey coberto: mín. 3 Cold + 3 Warm + 2 Hot
+- [ ] Formato padrão 4:5 respeitado em todos os criativos do lote
 - [ ] Hook claro — o que para o scroll em 1.7s?
 - [ ] Offer clara — o que faz clicar?
 - [ ] 3 variações A/B de hook por conceito
 - [ ] Emotion trigger declarado
 - [ ] Foco no CLIENTE e sua dor (não na marca)
 - [ ] Conceito funciona como evergreen? (sem datas/temporalidade)
+- [ ] Linha criativa varia entre ideias; não há 10 versões do mesmo layout
+- [ ] Mix de abordagens considerado: conceito, comparação, UGC, prova/autoridade, benefício direto, bastidor/processo, lifestyle
+- [ ] Cada ideia declara objetivo, ângulo, CTA e objeção/desejo/percepção trabalhada
 
 **Copy & Compliance:**
 
@@ -607,6 +664,7 @@ Cada conceito DEVE ter 3 variações para teste:
 - [ ] Regra 20% texto respeitada (criativo visual)
 - [ ] Sem promessas exageradas ou garantias absolutas
 - [ ] Visual e texto se complementam sem se repetir
+- [ ] Peça minimalista e objetiva — não virou folder, manifesto ou card lotado
 
 **Design System (OBRIGATÓRIO — extraído ou fornecido):**
 
@@ -620,14 +678,15 @@ Cada conceito DEVE ter 3 variações para teste:
 - [ ] Uma ideia por peça — cabe em 1 frase?
 - [ ] Teste do borrão — visto rápido/embaçado, parece interessante?
 - [ ] Teste do logo trocado — funciona com concorrente? (Se sim → refazer)
+- [ ] Teste anti-clone — se remover o texto, as 10 peças ainda parecem visualmente diferentes entre si?
 
 ---
 
 ### Etapa 6 — Arquivo de Prompts de Imagem
 
-**Obrigatória. Gerar junto com o output principal.**
+**Obrigatória. Gerar junto com o output principal dentro do `batch_dir`.**
 
-Consolidar todos os prompts em `prompts-imagens-{{CLIENTE}}.md`:
+Consolidar todos os prompts em `{{batch_dir}}/prompts-imagens-{{CLIENTE}}.md`:
 
 ```markdown
 # Prompts de Imagem — Meta Ads [Nome do Cliente]
@@ -642,6 +701,8 @@ Consolidar todos os prompts em `prompts-imagens-{{CLIENTE}}.md`:
 
 **Creative Type:** [tipo]
 **Funnel Stage:** [Cold/Warm/Hot]
+**Entity ID:** [EID e assinatura visual]
+**Linha criativa:** [conceito/comparação/UGC/etc.]
 **Estilo visual:** [fotografia | UGC | screenshot | tipográfico | misto]
 
 ### Prompt Principal
@@ -714,6 +775,9 @@ Consolidar todos os prompts em `prompts-imagens-{{CLIENTE}}.md`:
 ```markdown
 # Conceitos Criativos Meta Ads — [Nome do Cliente]
 
+> Pasta do lote: entregas/[CLIENTE]/05-criativos-meta-ads/lote-[NN]/
+> Formato padrão: Feed 4:5 (1080x1350px)
+
 ## Briefing Sintetizado
 - **Produto**: [1 linha]
 - **Público**: [1 linha]
@@ -739,6 +803,18 @@ Consolidar todos os prompts em `prompts-imagens-{{CLIENTE}}.md`:
 
 ### Estratégia
 [bloco YAML 4.1]
+
+### Resumo Executivo da Peça
+| Campo | Definição |
+|-------|-----------|
+| Objetivo | [lead/venda/agendamento/etc.] |
+| Ângulo | [ângulo de comunicação] |
+| Headline/Gancho | [≤90 caracteres] |
+| CTA | [CTA] |
+| Direção visual | [descrição objetiva] |
+| Formato recomendado | Feed 4:5 |
+| Trabalha | [objeção/desejo/percepção + descrição] |
+| Entity ID | [assinatura visual da peça] |
 
 ### Hook → Hold → Offer
 [tabela 4.2]
@@ -784,11 +860,17 @@ Para exemplo completo de output, consultar `references/output-examples.md`.
 
 ## Geração de Imagens Finais (Criativos Completos)
 
-Quando acionada pelo workflow `/meta-ads-criativos`, gerar 1 **criativo publicitário completo** por conceito usando `generate_image`.
+Quando o pedido incluir peças/criativos visuais finais, gerar 1 **criativo publicitário completo** por conceito usando uma ferramenta real de geração de imagem final (`generate_image` ou equivalente disponível no ambiente).
 
 **Aspect ratio padrão:** 4:5 (1080×1350px).
 
 **REGRA CRÍTICA:** Cada imagem DEVE ser um anúncio completo com headline, descrição e CTA integrados — não apenas foto/background.
+
+**REGRA DE DISPONIBILIDADE DA FERRAMENTA:** Antes de gerar as imagens finais, confirmar que a ferramenta de geração de imagem final está disponível. Se não estiver disponível, **PARE e avise o usuário**. Não substituir por render local, HTML/canvas, mockup estático, composição manual ou aplicação posterior de headline/overlay.
+
+**REGRA DE TEXTO INTEGRADO:** Headlines, overlays, CTA, badges e textos auxiliares devem nascer dentro da imagem final gerada. Não gerar background "limpo" para depois aplicar texto por CSS, SVG, canvas, editor local ou script.
+
+**Destino das imagens:** salvar em `{{batch_dir}}/imagens/` com nomes `criativo-01-[slug].png`, `criativo-02-[slug].png`, etc.
 
 **Prompt base:**
 
@@ -804,6 +886,15 @@ Visual storytelling elements (the image must tell the story WITHOUT caption):
 - Visual hierarchy: [information_hierarchy — o que o olho vê primeiro → segundo → terceiro],
 - Visual proof/data elements if applicable: [icons, badges, numbers, graphs, visual metaphors],
 
+Entity ID / anti-clone requirements:
+- Entity ID: [entity_id.id],
+- Distinct layout family: [entity_id.layout_family],
+- Camera perspective: [entity_id.camera_perspective],
+- Internal color world: [entity_id.color_world],
+- Hero element: [entity_id.hero_element],
+- Composition signature: [entity_id.composition_signature],
+- Must be visually distinct from all other creatives in this batch,
+
 Typographic elements integrated into the composition:
 - Bold headline text: "[headline do conceito]" positioned [posicao_texto],
 - Short supporting text: "[overlay.text_on_image — máx 5-7 palavras]" as complement to the visual,
@@ -813,10 +904,10 @@ Typographic elements integrated into the composition:
 [estilo: award-winning advertising design / premium social media ad],
 [iluminação: dramatic side lighting / soft natural],
 [texturas reais para evitar "cara de IA"],
-modern ad layout, professional typography hierarchy, self-explanatory visual (must communicate without caption), 4:5 aspect ratio
+minimal and objective information density, modern ad layout, professional typography hierarchy, self-explanatory visual (must communicate without caption), 4:5 aspect ratio
 ```
 
-> Respeitar design system quando disponível. Não gerar carrossel — 1 imagem por conceito, a menos que o usuário peça.
+> Respeitar design system quando disponível. Não gerar carrossel — 1 imagem por conceito, a menos que o usuário peça. Não usar criativos antigos da marca como referência de conteúdo.
 
 ---
 
@@ -833,23 +924,30 @@ modern ad layout, professional typography hierarchy, self-explanatory visual (mu
 8. Hook Rate 30-50% é o benchmark — criar hooks que param o scroll
 9. Evergreen > sazonal — criativos vencedores rodam 6-12 meses
 10. Social validation é driver de conversão — criar ads que geram comentários
+11. Criar sempre lote adicional em pasta nova; nunca sobrescrever lote anterior
+12. Ignorar criativos antigos da marca como referência de conteúdo; usar apenas design system/brand assets quando explicitamente fornecidos
+13. Variar Entity ID fortemente entre peças: layout, câmera, cor interna, textura, presença humana e elemento hero
+14. Se imagens finais foram pedidas e não houver ferramenta de geração de imagem final, parar e avisar
+15. Não aplicar headline/overlay depois da geração; o texto deve nascer integrado na imagem final
 ```
 
 ---
 
-## Output HTML (Opcional — Sob Demanda)
+## Output HTML (Obrigatório em Lote Completo)
 
-Quando solicitado:
+Em pedidos completos de criativos, gerar e salvar a página HTML do lote.
 
-- Usar template `references/conceitos-meta-template.html`
+- Usar `Playbooks/template-criativos.html` quando existir no projeto atual
+- Se `Playbooks/template-criativos.html` não existir, usar o template bundled `references/conceitos-meta-template.html`
 
 ### Regras do HTML
 
 1. Substituir placeholders `{{CLIENTE}}`, `{{DATA}}`, `{{MARCA_1}}`, etc.
-2. Preencher os 10 conceitos (cards), copy tables, visual concepts e adaptações
+2. Preencher os 10 conceitos (cards), resumo executivo da peça, copy tables, visual concepts, Entity ID e adaptações
 3. Header logo com link UTM: `https://gui.marketing/?utm_source=esc-skills&utm_medium=deliverable&utm_campaign=guimkt-meta-ads&utm_content=header-logo`
 4. Footer com link UTM: `https://gui.marketing/?utm_source=esc-skills&utm_medium=deliverable&utm_campaign=guimkt-meta-ads&utm_content=footer`
-5. Salvar como `conceitos-meta-{{CLIENTE}}.html`
+5. Salvar como `{{batch_dir}}/conceitos-meta-{{CLIENTE}}.html`
+6. Não sobrescrever HTML de lotes anteriores
 
 ---
 
@@ -857,15 +955,16 @@ Quando solicitado:
 
 | Arquivo | Descrição | Obrigatório |
 |---------|-----------|-------------|
-| `conceitos-meta-{{CLIENTE}}.md` | 10 conceitos direct response | ✅ Sim |
-| `prompts-imagens-{{CLIENTE}}.md` | Prompts de imagem consolidados | ✅ Sim |
-| `conceitos-meta-{{CLIENTE}}.html` | HTML para apresentação | ❌ Opcional |
+| `{{batch_dir}}/conceitos-meta-{{CLIENTE}}.md` | 10 conceitos direct response | ✅ Sim |
+| `{{batch_dir}}/prompts-imagens-{{CLIENTE}}.md` | Prompts de imagem consolidados | ✅ Sim |
+| `{{batch_dir}}/conceitos-meta-{{CLIENTE}}.html` | HTML para apresentação do lote | ✅ Sim |
+| `{{batch_dir}}/imagens/` | Imagens finais 4:5 com headline/overlay/CTA integrados | ✅ Quando o pedido incluir peças/criativos visuais finais |
 
 ---
 
 ## ⚠️ Known Limitations
 
 1. **Sem acesso à Meta Ads API:** Conceitos baseados no briefing — não consulta dados reais.
-2. **Imagens são prompts, não assets finais:** Precisam ser executados em ferramentas de geração.
+2. **Imagens finais dependem de ferramenta disponível:** se `generate_image` ou equivalente não estiver disponível, o agente deve parar e avisar em vez de simular assets finais.
 3. **Limites de caracteres são guidelines gerais:** Validar na documentação oficial do Meta.
 4. **Copy em PT-BR:** Campanhas em outros idiomas precisam de adaptação manual.

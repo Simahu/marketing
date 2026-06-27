@@ -5,6 +5,24 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/). Skills segue
 
 ---
 
+## [2.4.0] - 2026-06-27
+
+### guimkt-meta-ads v3.6.0 — Lotes 4:5 + Anti-Clone Entity ID
+
+- **Atualizado:** `guimkt-meta-ads` — **v3.5.0 → v3.6.0**
+  - Novo modo padrão de lote adicional em `entregas/{{CLIENTE}}/05-criativos-meta-ads/lote-{{NN}}/`
+  - Regras críticas para não sobrescrever nem usar criativos antigos como referência de conteúdo
+  - Critério de diversidade **Entity ID** para variar layout, câmera, mundo cromático, presença humana/objeto, textura, hero element e composição
+  - Formato padrão 4:5, headlines ≤90 caracteres e densidade informacional mais minimalista
+  - Imagens finais devem ser geradas já com headline/overlay/CTA integrados; se a ferramenta de geração final não estiver disponível, o agente deve parar e avisar
+  - HTML passa a ser entregável obrigatório em lote completo, usando `Playbooks/template-criativos.html` quando existir ou o template bundled como fallback
+- **Atualizado:** `/esc-meta-ads-creatives` — alinhado ao novo padrão de lotes, imagem final e HTML obrigatório
+- **Corrigido:** `.github/workflows/auto-release.yml` — release notes agora extraem `version:` do frontmatter YAML em vez de procurar versão na primeira linha
+- **Tipo:** MINOR
+- **Impacto em agentes:** pedidos de peças/criativos para Meta Ads passam a gerar lotes isolados, com maior variação visual entre peças e menos risco de saída como variações do mesmo layout
+
+---
+
 ## [2.3.0] - 2026-04-29
 
 ### guimkt-meta-ads v3.1.0 — Design System Extraction + Performance Refactor

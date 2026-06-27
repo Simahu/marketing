@@ -1,10 +1,10 @@
 ---
-description: Pipeline independente para gerar 10 conceitos criativos de performance para Meta Ads (Facebook/Instagram). Aciona a skill guimkt-meta-ads v3.1 com framework Hook → Hold → Offer. Funciona standalone — não depende do /esc-start.
+description: Pipeline independente para gerar 10 conceitos criativos de performance para Meta Ads (Facebook/Instagram). Aciona a skill guimkt-meta-ads com framework Hook → Hold → Offer. Funciona standalone — não depende do /esc-start.
 ---
 
 # /esc-meta-ads-creatives — Meta Ads Performance Creatives
 
-> Pipeline standalone que delega para `guimkt-meta-ads` v3.1. Este workflow apenas **coleta requisitos e orquestra** — toda a lógica criativa está na skill.
+> Pipeline standalone que delega para `guimkt-meta-ads`. Este workflow apenas **coleta requisitos e orquestra** — toda a lógica criativa está na skill.
 
 ---
 
@@ -39,15 +39,19 @@ Perguntar ao usuário:
 Criar a pasta de entregas se não existir:
 
 ```
-entregas/{{CLIENTE}}/05-criativos-meta/
-├── referencias-visuais/    ← copiar imagens de referência aqui
-├── logos/                  ← copiar logos aqui (se fornecidos)
-├── design-system-{{CLIENTE}}.md    ← gerado ou pré-existente
-├── conceitos-meta-{{CLIENTE}}.md   ← output principal
-└── prompts-imagens-{{CLIENTE}}.md  ← prompts consolidados
+entregas/{{CLIENTE}}/05-criativos-meta-ads/
+├── referencias-visuais/              ← copiar imagens de referência aqui
+├── logos/                            ← copiar logos aqui (se fornecidos)
+├── design-system-{{CLIENTE}}.md      ← gerado ou pré-existente
+└── lote-{{NN}}/                      ← criar sempre um lote novo
+    ├── conceitos-meta-{{CLIENTE}}.md
+    ├── prompts-imagens-{{CLIENTE}}.md
+    ├── conceitos-meta-{{CLIENTE}}.html
+    └── imagens/                      ← se houver geração final
 ```
 
 Se o usuário forneceu pasta de referências visuais, copiar imagens para `referencias-visuais/`.
+Se já houver `lote-01`, `lote-02`, etc., criar o próximo número disponível e não sobrescrever entregáveis antigos.
 
 ---
 
@@ -67,25 +71,28 @@ Ler e seguir **integralmente** a skill `guimkt-meta-ads` (Etapas 0 → 6), que c
 
 ---
 
-## Passo 4 — Criativos Visuais (Sob Demanda)
+## Passo 4 — Criativos Visuais
 
-Se o usuário solicitou geração de imagens:
+Se o usuário solicitou geração de imagens ou pediu "peças/criativos" finais:
 
-1. Usar `generate_image` com prompts do arquivo `prompts-imagens-{{CLIENTE}}.md`
-2. Aspect ratio padrão: **4:5** (1080×1350px)
-3. Cada imagem = anúncio completo com headline, descrição e CTA integrados
-4. Respeitar design system
-5. 1 imagem por conceito
+1. Confirmar que há ferramenta real de geração de imagem final disponível
+2. Se não houver, PARAR e avisar; não substituir por render local, HTML/canvas ou overlay aplicado depois
+3. Usar `generate_image` com prompts do arquivo `prompts-imagens-{{CLIENTE}}.md`
+4. Gerar as imagens já com headline, overlay e CTA integrados
+5. Aspect ratio padrão: **4:5** (1080×1350px)
+6. Respeitar design system e variar fortemente o Entity ID entre peças
+7. 1 imagem por conceito
 
 ---
 
-## Passo 5 — Output HTML (Sob Demanda)
+## Passo 5 — Output HTML
 
-Se o usuário pedir apresentação HTML:
+Para lote completo de criativos:
 
-1. Usar template `references/conceitos-meta-template.html`
+1. Usar `Playbooks/template-criativos.html` se existir no projeto atual; caso contrário, usar `references/conceitos-meta-template.html`
 2. Substituir placeholders `{{CLIENTE}}`, `{{DATA}}`, `{{MARCA_1}}`
 3. Links UTM: `https://gui.marketing/?utm_source=esc-skills&utm_medium=deliverable&utm_campaign=guimkt-meta-ads`
+4. Salvar dentro do lote novo
 
 ---
 
@@ -96,8 +103,8 @@ Se o usuário pedir apresentação HTML:
 | `conceitos-meta-{{CLIENTE}}.md` | ✅ Sempre |
 | `prompts-imagens-{{CLIENTE}}.md` | ✅ Sempre |
 | `design-system-{{CLIENTE}}.md` | ✅ Sempre (extraído ou pré-existente) |
-| `conceitos-meta-{{CLIENTE}}.html` | ❌ Sob demanda |
-| Imagens geradas (4:5) | ❌ Sob demanda |
+| `conceitos-meta-{{CLIENTE}}.html` | ✅ Sempre em lote completo |
+| Imagens geradas (4:5) | ✅ Quando o pedido incluir peças/criativos visuais finais |
 
 ---
 

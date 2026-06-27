@@ -39,7 +39,7 @@ jobs:
 
           for file in $CHANGED; do
             SKILL_NAME=$(echo "$file" | cut -d/ -f2)
-            VERSION=$(head -1 "$file" | grep -oP 'version:\s*\K[0-9]+\.[0-9]+\.[0-9]+' || echo "unknown")
+            VERSION=$(grep -m1 '^version:' "$file" | grep -oP '[0-9]+\.[0-9]+\.[0-9]+' || echo "unknown")
 
             # Check if breaking
             BREAKING=$(python3 -c "
